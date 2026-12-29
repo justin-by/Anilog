@@ -6,6 +6,11 @@ import { useHistory } from 'react-router-dom';
 import * as animeStatusActions from '../../store/animestatus'
 
 
+const CURRENT_YEAR = new Date().getFullYear()
+const OLDEST_YEAR = 1990
+// Starts at next year so that upcoming shows can be found
+const YEARS = Array.from({ length: CURRENT_YEAR + 2 - OLDEST_YEAR }, (_, i) => CURRENT_YEAR + 1 - i)
+
 const BrowsePage = () => {
     const dispatch = useDispatch();
     const history = useHistory();
@@ -15,52 +20,31 @@ const BrowsePage = () => {
     const [showYearsDropdown, setShowYearsDropdown] = useState('none')
     const [showSeasonDropdown, setShowSeasonDropdown] = useState('none')
 
-    const [title, setTitle] = useState(null)
+    const [title, setTitle] = useState('')
+    const [searchTitle, setSearchTitle] = useState('')
     const [genre, setGenre] = useState(null)
-    const [year, setYear] = useState(2021)
+    const [pickedYear, setPickedYear] = useState(null)
     const [season, setSeason] = useState(null)
 
+    // Until a year is picked, show this year, or every year when searching by title
+    const year = pickedYear || (title.trim() ? 'Any' : CURRENT_YEAR)
 
+    // Wait until typing stops so we don't send a request for every letter
+    useEffect(() => {
+        const timer = setTimeout(() => setSearchTitle(title.trim()), 400)
+        return () => clearTimeout(timer)
+    }, [title])
 
-
-    const filterObj = () => {
-        if (title && genre && year && season) {
-            return { title, genre, year, season }
-        } else if (title && genre && year) {
-            return { title, genre, year }
-        } else if (title && genre && season) {
-            return { title, genre, season }
-        } else if (title && year && season) {
-            return { title, year, season }
-        } else if (genre && year && season) {
-            return { genre, year, season }
-        } else if (title && genre) {
-            return { title, genre }
-        } else if (title && year) {
-            return { title, year }
-        } else if (title && season) {
-            return { title, season }
-        } else if (genre && year) {
-            return { genre, year }
-        } else if (genre && season) {
-            return { genre, season }
-        } else if (year && season) {
-            return { year, season }
-        } else if (title) {
-            return { title }
-        } else if (genre) {
-            return { genre }
-        } else if (year) {
-            return { year }
-        } else if (season) {
-            return { season }
-        }
-    }
-
+    const searchYear = pickedYear || (searchTitle ? 'Any' : CURRENT_YEAR)
 
     useEffect(() => {
-        dispatch(animeActions.getAllAnime(filterObj()))
-    }, [dispatch, genre, title, year, season])
+        const filters = {}
+        if (searchTitle) filters.title = searchTitle
+        if (genre) filters.genre = genre
+        if (searchYear !== 'Any') filters.year = searchYear
+        if (season) filters.season = season
+        dispatch(animeActions.getAllAnime(filters))
+    }, [dispatch, genre, searchTitle, searchYear, season])
 
     useEffect(() => {
         dispatch(animeStatusActions.resetAnimeStatus())
@@ -88,7 +72,7 @@ const BrowsePage = () => {
                                 <div className='filter-select-title'>Search</div>
                                 <div className='filter-select-search'>
                                     <i className="fas fa-search"></i>
-                                    <input className='search-input' value={title ? title : undefined} onChange={(e) => setTitle(e.target.value)}></input>
+                                    <input className='search-input' value={title} onChange={(e) => setTitle(e.target.value)}></input>
                                 </div>
                             </div>
 
@@ -100,6 +84,12 @@ const BrowsePage = () => {
 
                                         <i className="fas fa-chevron-down" onClick={(e) => setShowGenreDropdown(showGenreDropdown === 'block' ? 'none' : 'block')}></i>
                                         <ul className='genres-dropdown-container' style={{ display: showGenreDropdown === 'block' ? 'block' : 'none' }}>
+                                            <li className='genres-dropdown-select' key='any' onClick={() => {
+                                                setGenre(null)
+                                                setShowGenreDropdown('none')
+                                            }}>
+                                                Any
+                                            </li>
                                             <li className='genres-dropdown-select' key='action' onClick={() => {
                                                 setGenre('Action')
                                                 setShowGenreDropdown('none')
@@ -205,53 +195,14 @@ const BrowsePage = () => {
                                         <i className="fas fa-chevron-down" onClick={(e) => setShowYearsDropdown(showYearsDropdown === 'block' ? 'none' : 'block')}></i>
                                         <ul className='years-dropdown-container' style={{ display: showYearsDropdown === 'block' ? 'block' : 'none' }}>
 
-                                            <li className='years-dropdown-select' key='2021' onClick={() => {
-                                                setYear(2021)
-                                                setShowYearsDropdown('none')
-                                            }}>
-                                                2021
-                                            </li>
-
-                                            <li className='years-dropdown-select' key='2020' onClick={() => {
-                                                setYear(2020)
-                                                setShowYearsDropdown('none')
-                                            }}>
-                                                2020
-                                            </li>
-                                            <li className='years-dropdown-select' key='2019' onClick={() => {
-                                                setYear(2019)
-                                                setShowYearsDropdown('none')
-                                            }}>
-                                                2019
-                                            </li>
-
-                                            <li className='years-dropdown-select' key='2018' onClick={() => {
-                                                setYear(2018)
-                                                setShowYearsDropdown('none')
-                                            }}>
-                                                2018
-                                            </li>
-
-                                            <li className='years-dropdown-select' key='2017' onClick={() => {
-                                                setYear(2017)
-                                                setShowYearsDropdown('none')
-                                            }}>
-                                                2017
-                                            </li>
-
-                                            <li className='years-dropdown-select' key='2016' onClick={() => {
-                                                setYear(2016)
-                                                setShowYearsDropdown('none')
-                                            }}>
-                                                2016
-                                            </li>
-
-                                            <li className='years-dropdown-select' key='2015' onClick={() => {
-                                                setYear(2015)
-                                                setShowYearsDropdown('none')
-                                            }}>
-                                                2015
-                                            </li>
+                                            {['Any', ...YEARS].map(option => (
+                                                <li className='years-dropdown-select' key={option} onClick={() => {
+                                                    setPickedYear(option)
+                                                    setShowYearsDropdown('none')
+                                                }}>
+                                                    {option}
+                                                </li>
+                                            ))}
                                         </ul>
                                     </div>
 
@@ -267,6 +218,12 @@ const BrowsePage = () => {
                                         <i className="fas fa-chevron-down" onClick={(e) => setShowSeasonDropdown(showSeasonDropdown === 'block' ? 'none' : 'block')}></i>
                                         <ul className='season-filter-dropdown-container' style={{ display: showSeasonDropdown === 'block' ? 'block' : 'none' }}>
 
+                                            <li className='season-filter-dropdown-select' key='any' onClick={() => {
+                                                setSeason(null)
+                                                setShowSeasonDropdown('none')
+                                            }}>
+                                                Any
+                                            </li>
                                             <li className='season-filter-dropdown-select' key='winter' onClick={() => {
                                                 setSeason('WINTER')
                                                 setShowSeasonDropdown('none')

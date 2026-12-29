@@ -11,17 +11,26 @@ const setAnime = (anime) => ({
 
 
 
+// Answers can arrive out of order, so only the newest request is used
+let newestRequest = 0
+
 // Define Thunks
 export const getAnime = (animeId) => async (dispatch) => {
+    const request = ++newestRequest
+    dispatch(setAnime({ loading: true }))
     const res = await fetch(`/api/anime/${animeId}`)
+    if (request !== newestRequest) return
 
     if (res.ok) {
         const anime = await res.json();
         dispatch(setAnime(anime))
+    } else {
+        dispatch(setAnime({}))
     }
 }
 
 export const getAllAnime = (filterObj) => async (dispatch) => {
+    const request = ++newestRequest
     const res = await fetch(`/api/anime`, {
         method: "PATCH",
         headers: {
@@ -29,6 +38,7 @@ export const getAllAnime = (filterObj) => async (dispatch) => {
         },
         body: JSON.stringify(filterObj)
     })
+    if (request !== newestRequest) return
 
     if (res.ok) {
         const anime = await res.json();

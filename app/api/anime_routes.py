@@ -1,52 +1,53 @@
-from flask import Blueprint, request, jsonify
-from app.models import Anime, db
+from flask import Blueprint, request
+from app.anilist import SEASONS, AniListError, AniListNotFound
+from app.anime_store import find_anime, get_anime
 
 anime_routes = Blueprint('anime', __name__)
+
+
+def anime_error(error):
+    if isinstance(error, AniListNotFound):
+        return {'errors': ['Anime not found.']}, 404
+    return {'errors': ['Anime info is not available right now. Please try again soon.']}, 503
+
 
 # Find all anime by season (ex: WINTER/SPRING)
 @anime_routes.route('/season=<string:season>')
 def anime_by_season(season):
-    seasonAnimes = Anime.query.filter_by(season=season.upper()).all()
-    return {'anime': [seasonAnime.to_dict() for seasonAnime in seasonAnimes]}
+    if season.upper() not in SEASONS:
+        return {'errors': ['Season must be winter, spring, summer or fall.']}, 400
+    return {'anime': find_anime(season=season.upper())}
+
 
 @anime_routes.route('/<int:animeId>')
 def anime_by_id(animeId):
-    anime = Anime.query.filter_by(id=animeId).first();
-    return {'anime': anime.to_dict()}
+    try:
+        anime, _ = get_anime(animeId)
+    except AniListError as error:
+        return anime_error(error)
+    return {'anime': anime}
 
+
+# Find anime that match any mix of title, genre, year and season
 @anime_routes.route('', methods=['PATCH'])
 def filter_anime():
+    filters = request.get_json(silent=True)
+    if not isinstance(filters, dict):
+        filters = {}
 
-    allAnime = Anime.query.all();
+    title = filters.get('title') or None
+    genre = filters.get('genre') or None
+    year = filters.get('year') or None
+    season = filters.get('season') or None
 
-    resultAnime = []
-    if allAnime:
-        ## Checking default which is just year
-        if 'year' in request.json:
-            resultAnime = ([anime.to_dict() for anime in allAnime if anime.year == request.json['year']])
+    if title is not None and not isinstance(title, str):
+        return {'errors': ['Title must be text.']}, 400
+    if genre is not None and not isinstance(genre, str):
+        return {'errors': ['Genre must be text.']}, 400
+    if year is not None and (type(year) is not int or not 1900 <= year <= 2100):
+        return {'errors': ['Year must be a number like 2026.']}, 400
+    if season is not None and season not in SEASONS:
+        return {'errors': ['Season must be WINTER, SPRING, SUMMER or FALL.']}, 400
 
-        ## Checking all possible (2) combinations with year
-        if 'year' in request.json and 'title' in request.json:
-            resultAnime = ([anime.to_dict() for anime in allAnime if anime.year == request.json['year'] if anime.title.startswith(request.json['title'])])
-        if 'year' in request.json and 'genre' in request.json:
-            resultAnime = ([anime.to_dict() for anime in allAnime if anime.year == request.json['year'] if request.json['genre'] in anime.genres])
-        if 'year' in request.json and 'season' in request.json:
-            resultAnime = ([anime.to_dict() for anime in allAnime if anime.year == request.json['year'] if anime.season == request.json['season']])
-
-        ## Checking all possible (3) combinations with year
-        if 'year' in request.json and 'title' in request.json and 'genre' in request.json:
-            resultAnime = ([anime.to_dict() for anime in allAnime if anime.year == request.json['year'] if anime.title.startswith(request.json['title']) if request.json['genre'] in anime.genres])
-        if 'year' in request.json and 'title' in request.json and 'season' in request.json:
-            resultAnime = ([anime.to_dict() for anime in allAnime if anime.year == request.json['year'] if anime.title.startswith(request.json['title']) if anime.season == request.json['season']])
-        if 'year' in request.json and 'genre' in request.json and 'season' in request.json:
-            resultAnime = ([anime.to_dict() for anime in allAnime if anime.year == request.json['year'] if request.json['genre'] in anime.genres if anime.season == request.json['season']])
-
-        ## Checking all marked (4) combinations with yea
-
-        if 'year' in request.json and 'title' in request.json and 'genre' in request.json and 'season' in request.json:
-            resultAnime = ([anime.to_dict() for anime in allAnime if anime.year == request.json['year'] if anime.title.startswith(request.json['title']) if request.json['genre'] in anime.genres if anime.season == request.json['season']])
-            
-    return {'animes': resultAnime}
-
-
-
+    title = title.strip()[:100] if title else None
+    return {'animes': find_anime(title=title, genre=genre, year=year, season=season)}

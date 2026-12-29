@@ -1,7 +1,10 @@
 from flask import Blueprint, request, jsonify
 from app.models import db, User, AnimeList
-from flask_login import current_user
+from flask_login import current_user, login_required
 from app.forms import UpdateStatusForm, AddAnimeForm, UpdateAnimeForm
+from app.anilist import AniListError
+from app.anime_store import save_anime
+from app.api.anime_routes import anime_error
 
 anime_list_routes = Blueprint('anime_list', __name__)
 
@@ -43,10 +46,15 @@ def update_anime_status(animeId, status):
 
 # Add anime to list
 @anime_list_routes.route('/<int:animeId>', methods=['POST'])
+@login_required
 def add_anime_to_list(animeId):
     form = AddAnimeForm()
     form["csrf_token"].data = request.cookies["csrf_token"]
     if form.validate_on_submit():
+        try:
+            save_anime(animeId)
+        except AniListError as error:
+            return anime_error(error)
         anime = AnimeList(userId=current_user.id, animeId=animeId, status=form.data["status"], rating=form.data["rating"])
         db.session.add(anime)
         db.session.commit()

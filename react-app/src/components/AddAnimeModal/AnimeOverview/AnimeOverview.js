@@ -26,21 +26,27 @@ const AnimeOverview = () => {
     return (
         <>
             <div className='overview-content'>
-                <div className='anime-trailer-div'>
-                    <ReactPlayer url={foundAnime.trailer} volume={.5} />
-                </div>
+                {foundAnime.trailer && (
+                    <div className='anime-trailer-div'>
+                        <ReactPlayer url={foundAnime.trailer} volume={.5} />
+                    </div>
+                )}
 
                 <div className='character-header-holder'>
                     <h2 className='character-header'>Characters</h2>
                 </div>
                 <div className='characters-container'>
 
+                    {characters && characters.length === 0 && (
+                        <span className='anime-info-text'>No characters listed yet.</span>
+                    )}
+
                     {characters && characters.map(character => (
 
-                        <div className='character-card'>
+                        <div className='character-card' key={character.id}>
 
                             <div className='character-card-img' style={{
-                                'background-image': `url(${character.largePic})`
+                                'backgroundImage': `url(${character.largePic})`
                             }}>
                             </div>
                             <div className='character-card-body'>

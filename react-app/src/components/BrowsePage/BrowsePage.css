@@ -150,7 +150,7 @@
     background-color: rgb(21,31,46);
     color: rgb(139,160,178);
     width: 140px;
-    height: 580px;
+    height: auto;
     transform-origin: center top;
     z-index: 1;
     position: absolute;
@@ -188,7 +188,7 @@
     position: absolute;
     border: 0;
     box-shadow: 0 1px 10px 0 rgb(49 54 68 / 15%);
-    overflow: initial;
+    overflow-y: auto;
     border-radius: 5px;
     user-select: none;
     margin-top: 29px;
@@ -214,7 +214,7 @@
     background-color: rgb(21,31,46);
     color: rgb(139,160,178);
     width: 140px;
-    height: 160px;
+    height: auto;
     transform-origin: center top;
     z-index: 1;
     position: absolute;

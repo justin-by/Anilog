@@ -16,6 +16,7 @@ import NotFoundPage from '../404/404';
 const AnimePage = () => {
     const sessionUser = useSelector((state) => state.session.user);
     const foundAnime = useSelector((state) => state.animeReducer["anime"])
+    const loading = useSelector((state) => state.animeReducer["loading"])
     const foundStatus = useSelector((state) => state.animeStatusReducer["status"])
     const dispatch = useDispatch();
 
@@ -51,10 +52,14 @@ const AnimePage = () => {
 
 
 
+    if (loading) {
+        return <div className='background-home' />
+    }
+
     return foundAnime ? (
         <>
             <div className='anime-banner' style={{
-                background: `url(${foundAnime.bannerPic})`
+                background: foundAnime.bannerPic ? `url(${foundAnime.bannerPic})` : (foundAnime.averageColor || 'rgb(21,31,46)')
             }}>
                 <div className='anime-banner-shadow' />
             </div>
@@ -82,7 +87,7 @@ const AnimePage = () => {
                             <span>{foundAnime.title}</span>
                         </div>
                         <div className='anime-desc-content'>
-                            <p dangerouslySetInnerHTML={{ __html: `${foundAnime.desc}` }}></p>
+                            <p dangerouslySetInnerHTML={{ __html: foundAnime.desc || 'No description yet.' }}></p>
                         </div>
                         <div className='anime-nav-links'>
                             <div className='anime-nav-link' onClick={() => setShowTab('overview')}>
@@ -98,26 +103,32 @@ const AnimePage = () => {
             <div className='background3'>
                 <div className='container3'>
                     <div className='anime-side-info'>
-                        <div className='anime-rating-holder'>
-                            <span className='anime-info-text-rating'><i class="fas fa-star"></i> #{foundAnime.ranking} Highest Rated All Time</span>
-                        </div>
+                        {foundAnime.ranking && (
+                            <div className='anime-rating-holder'>
+                                <span className='anime-info-text-rating'><i className="fas fa-star"></i> #{foundAnime.ranking} Highest Rated All Time</span>
+                            </div>
+                        )}
                         <div className='anime-info-box'>
                             <div className='anime-info-section'>
                                 <span className='anime-info-text'>Episodes</span>
-                                <span className='anime-info-text'>{foundAnime.episodes}</span>
+                                <span className='anime-info-text'>{foundAnime.episodes || 'TBA'}</span>
                             </div>
                             <div className='anime-info-section'>
                                 <span className='anime-info-text'>Season</span>
-                                <span className='anime-info-text'>{foundAnime.season}</span>
+                                <span className='anime-info-text'>{foundAnime.season || 'TBA'}</span>
                             </div>
                             <div className='anime-info-section'>
                                 <span className='anime-info-text'>Year</span>
-                                <span className='anime-info-text'>{foundAnime.year}</span>
+                                <span className='anime-info-text'>{foundAnime.year || 'TBA'}</span>
                             </div>
                             <div className='anime-info-section'>
                                 <span className='anime-info-text'>Synonyms</span>
                                 <span className='anime-info-text'>{foundAnime.title}</span>
                                 <span className='anime-info-text'>{foundAnime.japTitle}</span>
+                            </div>
+                            <div className='anime-info-section'>
+                                <span className='anime-info-text'>Source</span>
+                                <a className='anime-info-text' href={`https://anilist.co/anime/${foundAnime.id}`} target='_blank' rel='noreferrer'>AniList</a>
                             </div>
                         </div>
                     </div>

@@ -2,6 +2,9 @@ from flask import Blueprint, request, jsonify
 from app.models import Anime, Review, db
 from app.forms import ReviewForm, UpdateReviewForm
 from flask_login import login_required, current_user
+from app.anilist import AniListError
+from app.anime_store import save_anime
+from app.api.anime_routes import anime_error
 
 review_routes = Blueprint('review', __name__)
 
@@ -45,6 +48,10 @@ def create_review(animeId):
     form = ReviewForm()
     form["csrf_token"].data = request.cookies["csrf_token"]
     if form.validate_on_submit():
+        try:
+            save_anime(animeId)
+        except AniListError as error:
+            return anime_error(error)
         review = Review(userId=current_user.id, animeId=animeId, content=form.data["content"], rating=form.data["rating"])
         db.session.add(review)
         db.session.commit()

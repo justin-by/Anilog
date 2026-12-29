@@ -8,8 +8,21 @@ os.environ['FLASK_ENV'] = 'testing'
 
 import pytest
 
+from app import anilist
 from app import app as flask_app
 from app.models import User, db
+
+
+@pytest.fixture(autouse=True)
+def no_real_anilist_calls(monkeypatch):
+    # Tests act as if AniList is down unless they set up their own fake answer
+    def refuse(request, timeout):
+        raise OSError('Tests must not call AniList')
+
+    anilist.clear_cache()
+    monkeypatch.setattr(anilist.urllib.request, 'urlopen', refuse)
+    yield
+    anilist.clear_cache()
 
 
 @pytest.fixture
