@@ -25,8 +25,14 @@ def anime_reviews(animeId):
 
 # Delete review based on review's ID
 @review_routes.route('<int:reviewId>/anime/<int:animeId>', methods=["DELETE"])
+@login_required
 def anime_review(reviewId, animeId):
-    review = Review.query.filter_by(id=reviewId).first();
+    review = Review.query.filter_by(id=reviewId).first()
+    if not review:
+        return {"errors": ["Review not found."]}, 404
+    if review.userId != current_user.id:
+        return {"errors": ["You can only delete your own reviews."]}, 403
+
     db.session.delete(review);
     db.session.commit();
     return {}
@@ -47,12 +53,17 @@ def create_review(animeId):
 
 # Update a review
 @review_routes.route('<int:reviewId>/anime/<int:animeId>', methods=["PATCH"])
+@login_required
 def update_review(reviewId, animeId):
+    review = Review.query.filter_by(id=reviewId).first()
+    if not review:
+        return {"errors": ["Review not found."]}, 404
+    if review.userId != current_user.id:
+        return {"errors": ["You can only edit your own reviews."]}, 403
+
     form = UpdateReviewForm()
     form["csrf_token"].data = request.cookies["csrf_token"]
     if form.validate_on_submit():
-        review = Review.query.filter_by(id=reviewId).first()
-
         review.content = form.data["content"]
         review.rating = form.data["rating"]
 

@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from flask_login import login_required
+from flask_login import current_user, login_required
 from app.models import User, db
 from app.forms import UpdateUserForm
 
@@ -33,6 +33,10 @@ def user(id):
 @user_routes.route('/<int:userId>', methods=["PATCH"])
 @login_required
 def user_settings(userId):
+    # Users can only change their own account
+    if userId != current_user.id:
+        return {"errors": ["You can only edit your own profile."]}, 403
+
     form = UpdateUserForm()
     form["csrf_token"].data = request.cookies["csrf_token"]
     if form.validate_on_submit():
