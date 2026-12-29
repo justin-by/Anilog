@@ -22,7 +22,7 @@ def username_exists(form, field):
 def password_match(form, field):
     # Checking if passwords match
     password = field.data
-    repeatPassword = field.data
+    repeatPassword = form.repeatPassword.data
     if password != repeatPassword:
         raise ValidationError('Passwords do not match.')
 
