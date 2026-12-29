@@ -71,8 +71,8 @@ const AddReviewModal = ({ showModal, setShowModal, animeId }) => {
           onChange={updateRating}
         />
       </div>
-      <div id="post-review-div">
-        <span onClick={(e) => onSubmit(e)}>Post review</span>
+      <div id="post-review-div" onClick={(e) => onSubmit(e)}>
+        <span>Post review</span>
       </div>
     </form>
   );

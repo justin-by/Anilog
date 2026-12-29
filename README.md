@@ -2,49 +2,103 @@
 
 ![Anilog logo](https://i.imgur.com/YTjOfAs.jpg)
 
-Anilog is a anime platform website that allows users to discover and interact with anime.
-This site presents two main features: 
-- Viewing and filtering anime
-- Organizing anime onto a user's personal list
+Anilog is a full stack web app for discovering anime and keeping a personal watchlist. It shows current and upcoming shows with live data from the [AniList API](https://docs.anilist.co).
 
-Live Site: https://aqueous-garden-01113-f8133b32b5aa.herokuapp.com/
+**Live site:** https://anilog-app.onrender.com
 
-<br>
+Press **Login**, then **Demo** to look around without making an account. The site runs on a free server that goes to sleep, so the first load can take about a minute.
 
-## Viewing and Filtering Anime
+## Features
 
-The browse page sorts anime by the year 2021 by default and allows any user to make any modifications in the filter. Users can search for anime by any combination of the anime's title, genre, year, and season. 
+- Browse anime from 1990 through next year's upcoming shows
+- Search by title and combine it with genre, year and season
+- See trailers, characters, rankings and details for each show
+- Track shows as Watched, Watching or Plan to Watch, with a score
+- Write, edit and delete your own reviews
+- Create an account and upload an avatar
 
-<br>
+![Browsing and filtering anime](https://i.imgur.com/lX7xmAE.gif)
 
-![Anilog gif browse page](https://i.imgur.com/lX7xmAE.gif)
+![Organizing a personal list](https://i.imgur.com/HeK4pl6.gif)
 
-## Organizing anime onto a user's personal list
+## Built with
 
-The Anime List page is only accessible and visible by users that are signed in. When a user has logged in, the "My Log" option will be available in the navigation bar. Clicking on this option will bring users to their personal and private anime list where shows can be sorted under the categories:
-- Watched
-- Watching
-- Plan to Watch
+| Part | Tools |
+| --- | --- |
+| Frontend | React, Redux |
+| Backend | Python, Flask, SQLAlchemy |
+| Database | PostgreSQL on Neon |
+| Outside services | AniList GraphQL API, AWS S3 |
+| Hosting | Docker on Render |
+| Tests | pytest |
 
-<br>
+## How the live data works
 
-![Anilog gif list page](https://i.imgur.com/HeK4pl6.gif)
+```
+React  ->  Flask  ->  recent answers in memory  ->  AniList API
+                                                     |
+                                     if it's down    v
+                                                PostgreSQL
+```
 
-<br>
+1. React sends the filters to Flask.
+2. Flask reuses the answer if the same search was made in the last three hours. This keeps the app under AniList's rate limit.
+3. If not, Flask asks AniList with a GraphQL query and converts the answer to the format the pages use.
+4. If AniList is down or asks the app to slow down, Flask stops calling it for a short time and shows anime saved in the database.
 
-### Challenges and Future Plans
+A live show is only saved to the database when someone adds it to a list or reviews it. The main code is in [`app/anilist.py`](app/anilist.py) and [`app/anime_store.py`](app/anime_store.py).
 
-Dealing with a third-party API for the very first time was a challenging but fun task. I had to discover a way to handle the JSON response I was receiving and translate it into workable data in my backend. As I've had to make switches from the backend and frontend, I was able to fully understand the responsibilities and functionality that each part holds. Another big challenge was allowing the user to filter anime based on the four categories. I had to figure out a way to detect whether a user has only selected one, two, three, or all options to filter by. I solved this by simple setting up many conditionals that would cover all possibile combinations of active filters.
+## Security
 
-Things that I plan to implement in the future:
-- Styling
-  - Revamping splash page
-  - Animations on anime card load
-  - Animations on modals
-- Display more data on Anime page
-- Individual character pages
-- Pagination / Infinite scrolling
-- View random anime feature
+- Passwords are hashed and checked at login
+- Users can only change their own profile, list and reviews
+- Descriptions from the API are cleaned before they are shown as HTML
 
+## Tests
 
+The tests use a temporary database and fake API answers, so they never touch real data.
 
+```bash
+pip install -r requirements.txt -r dev-requirements.txt
+python -m pytest
+```
+
+They cover login, permissions, filters, caching, rate limits and what happens during an outage. To check the real API, run `python3 scripts/check_anilist.py`.
+
+## Run it locally
+
+You need Python 3.9, Node 16 and PostgreSQL.
+
+1. Create a database and a `.env` file in the main folder:
+
+   ```
+   SECRET_KEY=any-long-random-text
+   DATABASE_URL=postgresql://user:password@localhost/anilog
+   ```
+
+   Avatar uploads also need `S3_BUCKET`, `S3_KEY` and `S3_SECRET`.
+
+2. Start the backend:
+
+   ```bash
+   pip install -r requirements.txt -r dev-requirements.txt
+   flask db upgrade
+   flask seed all
+   flask run
+   ```
+
+3. In another terminal, start the frontend:
+
+   ```bash
+   cd react-app
+   npm install
+   npm start
+   ```
+
+## What I learned
+
+My first version covered every mix of filters with its own set of conditions. Moving to the live API let me replace all of that with one query that only includes the filters someone picks. I also had to plan for things a saved list of shows never had, like rate limits, missing details and outages.
+
+## Credits
+
+Anime data and images come from [AniList](https://anilist.co).

@@ -56,7 +56,7 @@ const ListPage = () => {
                     </div>
                     <div className='lists'>
                         <div className='list-header'>
-                            <h3>{status !== 'PLANNING' ? capitalize(status) : 'Planing to Watch'}</h3>
+                            <h3>{status !== 'PLANNING' ? capitalize(status) : 'Planning to Watch'}</h3>
                         </div>
                         <div className='list-section'>
                             <div className='list-head-row'>
@@ -79,7 +79,7 @@ const ListPage = () => {
                                                 setShowModal(true)
                                             }}
                                                 style={{
-                                                    'background-image': `url(${anime.anime.mediumPic})`
+                                                    'backgroundImage': `url(${anime.anime.mediumPic})`
                                                 }}>
 
                                             </div>

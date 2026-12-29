@@ -1,37 +1,28 @@
 .edit-profile-form {
     width: 100%;
-    min-height: 40vh;
     text-align: left;
     padding: 20px;
     background-color: rgb(21,31,46);
 }
 
 .settings-menu {
-    background-color: #0b1622;
-    width: 200px;
-    height: 710px;
-    margin-bottom: 200px;
-    margin-right: 100px;
+    flex: 0 0 170px;
 }
 
 .container-settings {
-    background-color: #0b1622;
-    margin: 0 auto;
-    height: 100vh;
-    min-width: 320px;
-    width: 70%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    gap: clamp(16px, 5vw, 80px);
+    margin: 0 auto;
+    max-width: var(--page-width);
+    padding: 50px var(--page-gutter);
 }
 
 .settings-info-holder {
-    margin-bottom: 200px;
-    display: flex;
-    background-color: red;
-    width: 650px;
-    height: 710px;
+    flex: 0 1 650px;
+    min-width: 0;
     border-radius: 5px;
+    overflow: hidden;
 }
 
 .settings-title {
@@ -115,7 +106,6 @@
     outline: 2px dashed rgba(159,173,189,.2);
     outline-offset: -12px;   
     color: rgb(133,150,165);
-    margin-right: 20px;
 }
 
 .avatar-example-container {
@@ -156,6 +146,8 @@
 
 .avatar-form {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
 }
 
 .save-avatar-button {
@@ -179,26 +171,17 @@
 .errors-message-div {
     display: flex;
     flex-wrap: wrap;
-    min-width: 380px;
-    box-sizing: border-box;
-    border-radius: 4px;
-    border-width: 1px;
-    border-style: solid;
+    gap: 8px;
     position: fixed;
-    left: 88%;
-    transform: translateX(-50%);
-    transition: opacity .3s,transform .4s;
-    overflow: hidden;
-    padding: 15px 15px 15px 20px;
-    display: flex;
-    align-items: center;
+    top: calc(var(--nav-height) + 20px);
+    right: 20px;
+    width: min(380px, calc(100vw - 40px));
+    border: 1px solid #fde2e2;
+    border-radius: 4px;
+    padding: 15px 20px;
     z-index: 5;
     background-color: #fef0f0;
-    border-color: #fde2e2;
-    font-family: Overpass,-apple-system,BlinkMacSystemFont,Segoe UI,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
     font-weight: 700;
-    top: 100px;
-    width: 100px;
 }
 
 .error-update-message {
@@ -213,7 +196,21 @@
 }
 
 .fa-times {
+    cursor: pointer;
+    right: 14px;
     position: absolute;
     display: flex;
     justify-content: right;
+}
+
+@media (max-width: 700px) {
+    .container-settings {
+        flex-direction: column;
+        padding-top: 20px;
+    }
+
+    .settings-menu,
+    .settings-info-holder {
+        flex-basis: auto;
+    }
 }

@@ -25,7 +25,6 @@ const UpdateReviewModal = ({ showModal, setShowModal, animeId, reviewId, reviewI
     const data = await dispatch(reviewActions.updateReview({ content, rating }, reviewId, animeId));
     if (data) {
       setErrors(data.errors);
-      console.log(errors)
     } else {
       setShowModal(false);
     }
@@ -72,8 +71,8 @@ const UpdateReviewModal = ({ showModal, setShowModal, animeId, reviewId, reviewI
           onChange={updateRating}
         />
       </div>
-      <div id="post-review-div">
-        <span onClick={(e) => onSubmit(e)}>Update review</span>
+      <div id="post-review-div" onClick={(e) => onSubmit(e)}>
+        <span>Update review</span>
       </div>
     </form>
   );

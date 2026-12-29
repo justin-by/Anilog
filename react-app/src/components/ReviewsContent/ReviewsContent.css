@@ -1,37 +1,24 @@
 .reviews-content {
-    background-color: #0b1622;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
     width: 100%;
-    
 }
 
 .reviews-container {
-    margin-top: 50px;
-    margin-left: 50px;
-    margin-right: 50px;
-    background-color: #0b1622;
-    display: flex;
-    justify-content: center;
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 15px;
     width: 100%;
-    flex-wrap: wrap;
 }
 
 .anime-review {
     background-color: #151f2e;
-    width: 45%;
-    height: 80px;
+    min-height: 80px;
+    padding: 12px 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: .2s;
-    margin-left: 2.5%;
-    margin-right: 2.5%;
-    margin-bottom: 15px;
     border-radius: 3px;
+    overflow-wrap: anywhere;
 }
 
 .anime-review-content {
@@ -70,6 +57,7 @@
 }
 
 .review-extra {
+    flex-shrink: 0;
     display: flex;
     justify-content: space-between;
 }

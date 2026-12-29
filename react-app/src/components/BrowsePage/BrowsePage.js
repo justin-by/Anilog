@@ -78,11 +78,11 @@ const BrowsePage = () => {
 
                             <div>
                                 <div className='filter-select-title'>Genres</div>
-                                <div className='filter-select'>
+                                <div className='filter-select' onClick={() => setShowGenreDropdown(showGenreDropdown === 'block' ? 'none' : 'block')}>
                                     {genre ? genre : 'Any'}
                                     <div>
 
-                                        <i className="fas fa-chevron-down" onClick={(e) => setShowGenreDropdown(showGenreDropdown === 'block' ? 'none' : 'block')}></i>
+                                        <i className="fas fa-chevron-down"></i>
                                         <ul className='genres-dropdown-container' style={{ display: showGenreDropdown === 'block' ? 'block' : 'none' }}>
                                             <li className='genres-dropdown-select' key='any' onClick={() => {
                                                 setGenre(null)
@@ -189,10 +189,10 @@ const BrowsePage = () => {
 
                             <div>
                                 <div className='filter-select-title'>Year</div>
-                                <div className='filter-select season'>
+                                <div className='filter-select season' onClick={() => setShowYearsDropdown(showYearsDropdown === 'block' ? 'none' : 'block')}>
                                     {year}
                                     <div>
-                                        <i className="fas fa-chevron-down" onClick={(e) => setShowYearsDropdown(showYearsDropdown === 'block' ? 'none' : 'block')}></i>
+                                        <i className="fas fa-chevron-down"></i>
                                         <ul className='years-dropdown-container' style={{ display: showYearsDropdown === 'block' ? 'block' : 'none' }}>
 
                                             {['Any', ...YEARS].map(option => (
@@ -212,10 +212,10 @@ const BrowsePage = () => {
 
                             <div>
                                 <div className='filter-select-title'>Season</div>
-                                <div className='filter-select'>
+                                <div className='filter-select' onClick={() => setShowSeasonDropdown(showSeasonDropdown === 'block' ? 'none' : 'block')}>
                                     {season ? seasonFormat(season) : 'Any'}
                                     <div>
-                                        <i className="fas fa-chevron-down" onClick={(e) => setShowSeasonDropdown(showSeasonDropdown === 'block' ? 'none' : 'block')}></i>
+                                        <i className="fas fa-chevron-down"></i>
                                         <ul className='season-filter-dropdown-container' style={{ display: showSeasonDropdown === 'block' ? 'block' : 'none' }}>
 
                                             <li className='season-filter-dropdown-select' key='any' onClick={() => {

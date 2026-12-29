@@ -28,7 +28,7 @@ const AnimeOverview = () => {
             <div className='overview-content'>
                 {foundAnime.trailer && (
                     <div className='anime-trailer-div'>
-                        <ReactPlayer url={foundAnime.trailer} volume={.5} />
+                        <ReactPlayer url={foundAnime.trailer} volume={.5} controls width='100%' height='100%' />
                     </div>
                 )}
 

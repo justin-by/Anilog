@@ -28,11 +28,13 @@ const LoginForm = ({ setForm, setShowModal }) => {
     }
   };
 
-  const demoLogin = (e) => {
-    setEmail("demo@aa.io")
-    setPassword("password")
-
-    dispatch(login(email, password))
+  const demoLogin = async () => {
+    const data = await dispatch(login("demo@aa.io", "password"));
+    if (data) {
+      setErrors(data);
+    } else {
+      setShowModal(false);
+    }
   }
 
   const updateEmail = (e) => {
@@ -86,7 +88,7 @@ const LoginForm = ({ setForm, setShowModal }) => {
       <div id="login-button-div" onClick={(e) => onLogin(e)}>
         Login
       </div>
-      <div id="demo-button-div" onClick={(e) => demoLogin(e)}>
+      <div id="demo-button-div" onClick={demoLogin}>
         Demo
       </div>
     </form>

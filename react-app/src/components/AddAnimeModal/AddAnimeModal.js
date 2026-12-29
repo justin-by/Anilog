@@ -80,8 +80,8 @@ const AddAnimeModal = ({ showModal, setShowModal, animeId }) => {
           onChange={updateRating}
         />
       </div>
-      <div id="post-review-div">
-        <span onClick={(e) => onSubmit(e)}>Add to List</span>
+      <div id="post-review-div" onClick={(e) => onSubmit(e)}>
+        <span>Add to List</span>
       </div>
     </form>
   );

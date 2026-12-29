@@ -83,11 +83,11 @@ const UpdateAnimeModal = ({ showModal, setShowModal,animeListId, originalStatus 
         />
       </div>
       <div className='update-buttons-holder'>
-        <div id="post-anime-div">
-            <span onClick={(e) => onSubmit(e)}>Update</span>
+        <div id="post-anime-div" onClick={(e) => onSubmit(e)}>
+            <span>Update</span>
         </div>
-        <div id="delete-anime-div">
-            <span onClick={(e) => onDelete(e)}>Remove</span>
+        <div id="delete-anime-div" onClick={(e) => onDelete(e)}>
+            <span>Remove</span>
         </div>
       </div>
     </form>

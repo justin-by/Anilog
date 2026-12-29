@@ -47,52 +47,25 @@ const EditProfile = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log('hELOOOOOOOOO')
         const formData = new FormData();
         formData.append("image", image);
 
-        // aws uploads can be a bit slow—displaying
-
-        if (sessionUser.avatar) {
-            const res = await fetch('/api/images', {
-                method: "PATCH",
-                body: formData,
-            });
-            if (res.ok) {
-                const urlObj = await res.json();
-                setUrl(urlObj['url']);
-                console.log(url);
-            }
-            else {
-                // a real app would probably use more advanced
-                // error handling
-                console.log("error");
-            }
-
+        const res = await fetch('/api/images', {
+            method: sessionUser.avatar ? "PATCH" : "POST",
+            body: formData,
+        });
+        if (res.ok) {
+            const data = await res.json();
+            setUrl(data.url);
+            setErrors();
         } else {
-
-            const res = await fetch('/api/images', {
-                method: "POST",
-                body: formData,
-            });
-            if (res.ok) {
-                await res.json()
-            }
-            else {
-                // a real app would probably use more advanced
-                // error handling
-                console.log("error");
-            }
+            setErrors(["Your avatar couldn't be uploaded. Please try again."]);
         }
     }
 
     useEffect(() => {
         dispatch(sessionActions.authenticate(sessionUser.id))
     }, [url, sessionUser.username, sessionUser.email])
-
-    useEffect(() => {
-
-    })
 
     const updateImage = (e) => {
         const file = e.target.files[0];

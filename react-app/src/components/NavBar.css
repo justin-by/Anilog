@@ -1,17 +1,14 @@
 nav {
-    top: 0px;
+    top: 0;
+    left: 0;
     background-color: #152232;
     color: #a0b1c5;
     display: flex;
-    height: 75px;
-    justify-content: space-around;
+    height: var(--nav-height);
+    justify-content: center;
     align-items: center;
-    left: 0;
     position: fixed;
-    top: 0;
-    transition: background-image .8s ease,color .2s;
     -webkit-user-select: none;
-    -ms-user-select: none;
     user-select: none;
     width: 100%;
     z-index: 999;
@@ -20,8 +17,8 @@ nav {
 .logo-container {
     display: flex;
     align-items: center;
-    width: 200px;
-    height: 100px;
+    max-width: 200px;
+    height: 60px;
 }
 
 .logo {
@@ -34,9 +31,8 @@ nav {
     display: flex;
     justify-content: space-between;
     height: 100%;
-    margin-left: 50px;
-    margin-right: 50px;
-    max-width: 1050px;
+    max-width: var(--page-width);
+    padding: 0 var(--page-gutter);
     width: 100%;
 }
 
@@ -58,14 +54,13 @@ nav {
 
 .login-signup-container {
     display: flex;
-    justify-content: space-between;
-    max-width: 180px;
-    width: 100%;
+    flex-shrink: 0;
 }
 
 .icon-logout-holder {
     display: flex;
     align-items: center;
+    position: relative;
 }
 
 .profile-dropdown {
@@ -74,8 +69,9 @@ nav {
     box-shadow: 0 1px 10px 0 rgb(49 54 68 / 15%);
     width: 100px;
     height: 40px;
-    margin-top: 130px;
     position: absolute;
+    top: 100%;
+    left: 0;
     border-radius: 5px;
 }
 
@@ -144,4 +140,42 @@ nav {
     width: 100%;
     height: 100%;
     border-radius: 4px;
+}
+
+.nav-button {
+    white-space: nowrap;
+}
+
+/* The bar becomes two rows: logo and account on top, links below */
+@media (max-width: 700px) {
+    .nav-wrapper {
+        flex-wrap: wrap;
+        align-content: space-evenly;
+    }
+
+    .logo-container {
+        max-width: 130px;
+        height: 44px;
+    }
+
+    .navlinks-container {
+        display: flex;
+        justify-content: space-around;
+        order: 1;
+        width: 100%;
+    }
+
+    .nav-links {
+        display: inline-block;
+        padding: 10px 16px;
+    }
+
+    .nav-button {
+        padding: 18px 12px;
+    }
+
+    .profile-icon-container {
+        width: 40px;
+        height: 40px;
+    }
 }

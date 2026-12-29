@@ -81,6 +81,26 @@ const AnimePage = () => {
                             )}
 
                         </div>
+                        <ul className='status-dropdown-container' style={{ display: showDropdown === 'block' ? 'block' : 'none' }}>
+                            <li className='status-dropdown-select' onClick={() => {
+                                dispatch(animeStatusActions.updateAnimeStatus(animeId, 'WATCHED', { status: "WATCHED" }))
+                                setShowDropdown('none')
+                            }}>
+                                Set as Complete
+                            </li>
+                            <li className='status-dropdown-select' onClick={() => {
+                                dispatch(animeStatusActions.updateAnimeStatus(animeId, 'WATCHING', { status: "WATCHING" }))
+                                setShowDropdown('none')
+                            }}>
+                                Set as Watching
+                            </li>
+                            <li className='status-dropdown-select' onClick={() => {
+                                dispatch(animeStatusActions.updateAnimeStatus(animeId, 'PLANNING', { status: "PLANNING" }))
+                                setShowDropdown('none')
+                            }}>
+                                Set as Planning
+                            </li>
+                        </ul>
                     </div>
                     <div className='anime-desc'>
                         <div className='anime-desc-title'>
@@ -142,26 +162,6 @@ const AnimePage = () => {
 
                 </div>
             </div>
-            <ul className='status-dropdown-container' style={{ display: showDropdown === 'block' ? 'block' : 'none' }}>
-                <li className='status-dropdown-select' onClick={() => {
-                    dispatch(animeStatusActions.updateAnimeStatus(animeId, 'WATCHED', { status: "WATCHED" }))
-                    setShowDropdown('none')
-                }}>
-                    Set as Complete
-                </li>
-                <li className='status-dropdown-select' onClick={() => {
-                    dispatch(animeStatusActions.updateAnimeStatus(animeId, 'WATCHING', { status: "WATCHING" }))
-                    setShowDropdown('none')
-                }}>
-                    Set as Watching
-                </li>
-                <li className='status-dropdown-select' onClick={() => {
-                    dispatch(animeStatusActions.updateAnimeStatus(animeId, 'PLANNING', { status: "PLANNING" }))
-                    setShowDropdown('none')
-                }}>
-                    Set as Planning
-                </li>
-            </ul>
             {showModal &&
                 <Modal onClose={onClose}>
                     <AddAnimeModal animeId={animeId} showModal={showModal} setShowModal={setShowModal} />

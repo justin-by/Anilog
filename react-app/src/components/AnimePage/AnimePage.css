@@ -2,66 +2,24 @@
 
 .background3 {
     background-color: #0b1622;
-    position: relative;
-    min-height: 100vh;
+    min-height: 50vh;
     width: 100%;
-    top: 775px;
-    padding: 0;
-    margin: 0;
-    overflow-y: scroll;
 }
-
-/* .container3 {
-    position: fixed;
-} */
-
-.background3::-webkit-scrollbar {
-  display: none;
-}
-
-body::-webkit-scrollbar {
-    display: none;
-  }
-  
-
-/* 
-html, body, .background3 {
-    min-height: 100vh;
-}
-
-html, body {
-    min-height: 100vh;
-    width: 100vw;
-    padding: 0;
-    margin: 0;
-} */
-
 .container3 {
-    position: relative;
-    background-color: white;
-    padding: 0;
+    display: flex;
+    gap: clamp(24px, 4vw, 50px);
     margin: 0 auto;
-    min-height: 100vh;
-    min-width: 320px;
-    width: 70%;
-}
-
-@media (min-width: 1040px) and (max-width: 1540px) {
-.container3 {
-    max-width: 1140px;
-    }
+    max-width: var(--page-width);
+    padding: 0 var(--page-gutter) 60px;
 }
 
 .anime-banner {
-    position: absolute;
-    z-index: 1;
-    top: 75px;
-    background-color: pink;
+    background-color: #152232;
     background-position: 50% 35%;
     background-repeat: no-repeat;
     background-size: cover;
-    height: 400px;
-    width: 100vw;
+    height: clamp(180px, 30vw, 400px);
+    width: 100%;
 }
 
 .anime-banner-shadow {
@@ -73,28 +31,25 @@ html, body {
 }
 
 .anime-desc-background {
-    z-index: 1;
     background-color: #151f2e;
-    position: absolute;
-    top: 475px;
-    min-height: 300px;
-    width: 100vw;
+    position: relative;
+    z-index: 1;
+    width: 100%;
 }
 
 .anime-desc-container {
-    background-color: #151f2e;
+    display: flex;
+    gap: clamp(24px, 4vw, 50px);
     margin: 0 auto;
-    min-height: 300px;
-    height: 100%;
-    min-width: 320px;
-    width: 70%;
+    max-width: var(--page-width);
+    padding: 0 var(--page-gutter);
 }
 
 .anime-picture {
-    position: absolute;
-    width: 215px;
-    height: 322px;
+    position: relative;
+    flex: 0 0 215px;
     margin-top: -135px;
+    padding-bottom: 20px;
 }
 
 .cover {
@@ -106,56 +61,43 @@ html, body {
 }
 
 .anime-desc {
-    background-color: #151f2e;
-    margin-left: 260px;
-    width: 80.65%;
-    height: 300px;
+    flex: 1;
+    min-width: 0;
+    padding-top: 16px;
 }
 
 .anime-desc-title {
     width: 100%;
-    height: 50px;
-    display: flex;
-    align-items: center;
 }
 
 .anime-desc-title span {
-    padding-left: 16px;
     color: rgba(159,173,189, 1);
     font-size: 1.2rem;
     font-weight: 400;
 }
 
 .anime-desc-content {
+    margin-top: 16px;
     width: 100%;
-    height: 180px;
-    overflow-y: scroll;
 }
-
-.anime-desc-content::-webkit-scrollbar {
-    display: none;
-  }
 
 .anime-desc-content p {
     color: rgba(114,138,161, 1);
-    padding-left: 16px;
-    height: 165px;
+    line-height: 1.5;
+    transition: color .2s;
 }
 
 .anime-desc-content p:hover {
     color: rgba(159,173,189, 1);
-    padding-left: 16px;
-    height: 165px;
-    transition: .2s;
 }
 
 .anime-nav-links {
-    height: 53px;
+    min-height: 53px;
+    margin-top: 10px;
     width: 100%;
     display: flex;
     font-size: 1rem;
     justify-content: space-evenly;
-    justify-self: center;
     align-items: center;
 }
 
@@ -171,20 +113,13 @@ html, body {
 }
 
 .anime-side-info {
-    position: absolute;
-    width: 215px;
-    height: 100vh;
-    background-color: #0b1622;
+    flex: 0 0 215px;
+    padding-top: 40px;
 }
 
 .main-content-background {
-    position: absolute;
-    top: 0px;
-    left: 0px;
-    width: 84%;
-    height: 100vh;
-    background-color: #0b1622;
-    margin-left: 215px;
+    flex: 1;
+    min-width: 0;
 }
 
 .anime-page-status {
@@ -212,34 +147,26 @@ html, body {
 
 .status-dropdown-container {
     background-color: white;
-    width: 140px;
-    height: 130px;
-    transform-origin: center top;
+    width: 100%;
     z-index: 1;
     position: absolute;
-    top: 730px;
-    left: 330px;
-    border: 0;
-    box-shadow: 0 1px 10px 0 rgb(49 54 68 / 15%);
-    overflow: initial;
+    bottom: 60px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
     border-radius: 5px;
+    padding: 4px 0;
 }
 
 .status-dropdown-select {
     list-style-type: none;
-    line-height: 30px;
+    line-height: 38px;
     padding: 0 17px;
     font-size: 14px;
     cursor: pointer;
-    margin-top: 8px;
-    outline: none;
 }
 
 .anime-rating-holder {
     background-color: rgb(21,31,46);
     border-radius: 3px;
-    display: block;
-    margin-top: 50px;
     width: 100%;
     padding: 8px 12px;
 }
@@ -265,7 +192,6 @@ html, body {
     background-color: rgb(21,31,46);
     border-radius: 3px;
     padding: 8px 12px;
-    height: 100%;
 }
 
 .anime-info-section {
@@ -273,4 +199,39 @@ html, body {
     flex-wrap: wrap;
     width: 100%;
     margin-bottom: 10px;
+}
+
+@media (max-width: 700px) {
+    .anime-desc-container {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .anime-picture {
+        flex-basis: auto;
+        width: 150px;
+        margin-top: -100px;
+        padding-bottom: 0;
+    }
+
+    .status-dropdown-container {
+        bottom: 40px;
+        width: 180px;
+    }
+
+    .container3 {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .anime-side-info {
+        flex-basis: auto;
+        padding-top: 20px;
+    }
+
+    .anime-info-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 16px;
+    }
 }

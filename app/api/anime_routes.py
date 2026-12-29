@@ -11,14 +11,7 @@ def anime_error(error):
     return {'errors': ['Anime info is not available right now. Please try again soon.']}, 503
 
 
-# Find all anime by season (ex: WINTER/SPRING)
-@anime_routes.route('/season=<string:season>')
-def anime_by_season(season):
-    if season.upper() not in SEASONS:
-        return {'errors': ['Season must be winter, spring, summer or fall.']}, 400
-    return {'anime': find_anime(season=season.upper())}
-
-
+# Find one anime by its ID
 @anime_routes.route('/<int:animeId>')
 def anime_by_id(animeId):
     try:

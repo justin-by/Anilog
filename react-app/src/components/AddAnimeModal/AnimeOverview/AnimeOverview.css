@@ -1,38 +1,24 @@
 .anime-trailer-div {
-    margin-top: 50px;
+    margin: 40px auto 0;
+    max-width: 640px;
     width: 100%;
-    display: flex;
-    justify-content: center;
+    aspect-ratio: 16 / 9;
 }
 
 .overview-content {
-    background-color: #0b1622;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
     width: 100%;
 }
 
 .characters-container {
-    margin-top: 10px;
-    margin-left: 50px;
-    margin-right: 50px;
-    background-color: #0b1622;
-    display: flex;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: 16px;
     width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
 }
 
 .character-header-holder {
-    margin-top: 50px;
-    margin-left: 50px;
-    margin-right: 50px;
-    width: 100%;
-    display: flex;
-    justify-content: left;
+    margin-top: 40px;
 }
 
 .character-header {
@@ -46,10 +32,7 @@
     display: flex;
     border-radius: 3px;
     height: 80px;
-    width: 300px;
     background-color: #151f2e;
-    margin-bottom: 20px;
-    margin-right: 20px;
 }
 
 .character-card-img {
@@ -59,8 +42,8 @@
     border-radius: 3px;
     text-align: center;
     height: 80px;
-    width: 60px;
-    background-color: orange;
+    flex: 0 0 60px;
+    background-color: #1f2f42;
     border-top-left-radius: 3px;
     border-bottom-left-radius: 3px;
     

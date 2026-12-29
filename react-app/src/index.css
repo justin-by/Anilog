@@ -1,4 +1,10 @@
-/* TODO Add site wide styles */
+/* Screen sizes: phones are up to 700px wide and tablets up to 1040px */
+:root {
+    --nav-height: 75px;
+    --page-width: 1140px;
+    --page-gutter: clamp(16px, 4vw, 40px);
+}
+
 * {
     box-sizing: border-box;
     font-family: Overpass,-apple-system,BlinkMacSystemFont,Segoe UI,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
@@ -7,6 +13,28 @@
 }
 
 html {
-    margin: 0;
-    padding: 0;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    /* Leaves room for the navigation bar, which stays on screen */
+    padding-top: var(--nav-height);
+    background-color: #0b1622;
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+@media (max-width: 700px) {
+    :root {
+        --nav-height: 104px;
+    }
+}
+
+@media (min-width: 1800px) {
+    :root {
+        --page-width: 1500px;
+    }
 }
